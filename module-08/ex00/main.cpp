@@ -39,7 +39,7 @@ int main()
 	const std::vector<int> c_dates(dates);
 	try
 	{
-		int date = *easyfind(dates, 1996);
+		int date = *easyfind(c_dates, 1996);
 		std::cout << "Choosen date is in the list : "
 				<< date << std::endl;
 	}
@@ -50,7 +50,7 @@ int main()
 
 	try
 	{
-		int date = *easyfind(dates, 2050);
+		int date = *easyfind(c_dates, 2050);
 		std::cout << "Choosen date is in the list : "
 				<< date << std::endl;
 	}

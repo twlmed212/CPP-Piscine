@@ -1,17 +1,18 @@
 #include <iostream>
-#include "num.hpp"
+#include <algorithm>
+#include <map>
 
 
 int main() {
-    num a(10);
-    num c(20);
-    ++a;            // error: no match for 'operator++'
-    c + a;          // error: passing 'const num' as 'this' discards qualifiers
-    -a;             // error: no match for 'operator-'
-    std::cout << +a << std::endl;
-    std::cout << -a << std::endl;
-    std::cout << c + a; // error: no match for 'operator<<'
-    const num k(3);
-    std::cout << -k;   // error: passing 'const num' as 'this' argument discards qualifiers
+
+    std::map<std::string, int> ages;
+    ages["Mohamed"] = 30;
+    ages["Said"] = 320;
+
+    for (std::map<std::string, int>::iterator it = ages.begin(); it != ages.end(); ++it){
+        std::cout << "Key : " << it->first ;
+        std::cout << "Value : " << it->second << std::endl;
+    }
+
     return 0;
 }
