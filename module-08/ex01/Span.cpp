@@ -47,8 +47,17 @@ void Span::addNumber(int n){
 }
 
 int Span::shortestSpan(){
-    int smallest = *std::min_element(_span.begin(), _span.end());
-    return (_span.size() - smallest);
+    std::vector<unsigned int> tmp(_span);
+    std::sort(tmp.begin(), tmp.end());
+
+    unsigned int shortest = *(tmp.begin() + 1) - *tmp.begin();
+    for(std::vector<unsigned int>::iterator current = tmp.begin() + 1;
+            current != tmp.end(); ++current){
+        if ((*(current + 1) - *(current)) < shortest){
+            shortest = (*(current + 1) - *(current));
+        }
+    }
+    return shortest;
 }
 
 int Span::longestSpan(){
