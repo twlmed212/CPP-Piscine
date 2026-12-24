@@ -4,7 +4,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -g
 NAME = Span
 
 SRC = main.cpp Span.cpp
-HEADERS = Span.hpp
+HEADERS = Span.hpp Span.tpp
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)

@@ -7,8 +7,8 @@ Span::Span(){
     // Default Constructor
 }
 
-Span::Span(int n) : maxSize(n){
-    _span.reserve(n);
+Span::Span(int n) : _max(n){
+    _numbers.reserve(n);
 }
 
 Span::~Span(){
@@ -18,57 +18,59 @@ Span::~Span(){
 Span::Span(const Span& other){
     // Copy contrsutor
     if (this != &other){
-        maxSize = other.maxSize;
-        _span = other._span;
+        _max = other._max;
+        _numbers = other._numbers;
     }
 }
 
 Span& Span::operator=(const Span& other){
     // Assign Operator
     if (this != &other){
-        _span = other._span;
+        _max = other._max;
+        _numbers = other._numbers;
     }
     return *this;
 }
 
 const char* Span::NoSpaceException::what() const throw() {
-    return "The vector is full, no space to add new elements.";
+    return "Span is full, no space to add new elements.";
 }
+
 void Span::addNumber(int n){
    
-    if (_span.size() < maxSize){
-        _span.push_back(n);
-        return;
-    }
-    throw NoSpaceException();
+    if (_numbers.size() >= _max)
+        throw NoSpaceException();
+
+    _numbers.push_back(n);
 }
 
-int Span::shortestSpan(){
+unsigned int Span::shortestSpan() const {
 
-    if (_span.size() < 2){
+    if (_numbers.size() < 2){
         throw std::runtime_error("Impossible to calculate shortest span without at least 2 elements.");
     }
-    // copy vector
-    std::vector<int> tmp(_span);
-    // sort it ascending
+    std::vector<int> tmp(_numbers);
     std::sort(tmp.begin(), tmp.end());
-    // store the shortest distance
-    int shortest = *(tmp.begin() + 1) - *tmp.begin();
 
+    unsigned int shortest = 
+                    static_cast<unsigned int>(*(tmp.begin() + 1))
+                    - static_cast<unsigned int>(*tmp.begin());
     for(std::vector<int>::iterator current = tmp.begin() + 1;
             current != tmp.end(); ++current){
-        if (*current - *(current - 1) < shortest)
-            shortest = *current - *(current - 1);
+        unsigned int right = static_cast<unsigned int>(*current);
+        unsigned int left = static_cast<unsigned int>(*(current - 1));
+        if (right - left < shortest)
+            shortest = right - left;
     }
     return shortest;
 }
 
-int Span::longestSpan(){
+unsigned int Span::longestSpan() const{
 
-    if (_span.size() < 2){
+    if (_numbers.size() < 2){
         throw std::runtime_error("Impossible to calculate longest span without at least 2 elements.");
     }
-    int smallest = *std::min_element(_span.begin(), _span.end());
-    int biggest = *std::max_element(_span.begin(), _span.end());
-    return (biggest - smallest);
+    int smallest = *std::min_element(_numbers.begin(), _numbers.end());
+    int biggest = *std::max_element(_numbers.begin(), _numbers.end());
+    return static_cast<unsigned int>(biggest) - static_cast<unsigned int>(smallest);
 }
