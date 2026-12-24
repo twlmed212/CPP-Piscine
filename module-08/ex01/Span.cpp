@@ -47,6 +47,11 @@ void Span::addNumber(int n){
 }
 
 int Span::shortestSpan(){
+
+    if (_span.size() < 2){
+        throw std::runtime_error("Impossible to calculate shortest span without at least 2 elements.");
+    }
+
     std::vector<unsigned int> tmp(_span);
     std::sort(tmp.begin(), tmp.end());
 
@@ -61,6 +66,10 @@ int Span::shortestSpan(){
 }
 
 int Span::longestSpan(){
+
+    if (_span.size() < 2){
+        throw std::runtime_error("Impossible to calculate longest span without at least 2 elements.");
+    }
     int smallest = *std::min_element(_span.begin(), _span.end());
     int biggest = *std::max_element(_span.begin(), _span.end());
     return (biggest - smallest);
