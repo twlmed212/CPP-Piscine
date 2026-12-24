@@ -1,0 +1,58 @@
+#include <stdexcept>
+#include "Span.hpp"
+#include <algorithm>
+#include <iterator>
+
+Span::Span(){
+    // Default Constructor
+}
+
+Span::Span(int n) {
+    _span.reserve(n);
+}
+
+Span::~Span(){
+    //Destructor
+}
+
+Span::Span(const Span& other){
+    (void) other;
+    // Copy contrsutor
+}
+
+Span& Span::operator=(const Span& other){
+    // Assign Operator
+    if (this != &other){
+        _span = other._span;
+    }
+    return *this;
+}
+
+const char* Span::OnlyPositiveNumbersAllowed::what() const throw() {
+    return "Adding negative numbers is not allowed.";
+}
+
+
+const char* Span::NoSpaceException::what() const throw() {
+    return "The vector is full, no space to add new elements.";
+}
+void Span::addNumber(int n){
+    if (n < 0)
+        throw OnlyPositiveNumbersAllowed();
+    if (_span.size() < 100){
+        _span.push_back(n);
+        return;
+    }
+    throw NoSpaceException();
+}
+
+int Span::shortestSpan(){
+    int smallest = *std::min_element(_span.begin(), _span.end());
+    return (_span.size() - smallest);
+}
+
+int Span::longestSpan(){
+    int smallest = *std::min_element(_span.begin(), _span.end());
+    int biggest = *std::max_element(_span.begin(), _span.end());
+    return (biggest - smallest);
+}
