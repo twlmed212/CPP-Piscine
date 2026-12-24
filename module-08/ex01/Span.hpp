@@ -2,6 +2,7 @@
 #define SPAN_HPP
 
 # include <vector>
+# include <iterator>
 # include <stdexcept>
 
 
@@ -25,7 +26,7 @@ class Span {
         };
 
         template <typename It>
-        void addRange(It &first, It &second);
+        void addRange(It first, It second);
 };
 
 #include "Span.tpp"
