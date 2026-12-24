@@ -7,7 +7,7 @@ Span::Span(){
     // Default Constructor
 }
 
-Span::Span(int n) {
+Span::Span(int n) : maxSize(n){
     _span.reserve(n);
 }
 
@@ -16,8 +16,11 @@ Span::~Span(){
 }
 
 Span::Span(const Span& other){
-    (void) other;
     // Copy contrsutor
+    if (this != &other){
+        maxSize = other.maxSize;
+        _span = other._span;
+    }
 }
 
 Span& Span::operator=(const Span& other){
@@ -28,18 +31,12 @@ Span& Span::operator=(const Span& other){
     return *this;
 }
 
-const char* Span::OnlyPositiveNumbersAllowed::what() const throw() {
-    return "Adding negative numbers is not allowed.";
-}
-
-
 const char* Span::NoSpaceException::what() const throw() {
     return "The vector is full, no space to add new elements.";
 }
 void Span::addNumber(int n){
-    if (n < 0)
-        throw OnlyPositiveNumbersAllowed();
-    if (_span.size() < 100){
+   
+    if (_span.size() < maxSize){
         _span.push_back(n);
         return;
     }
@@ -51,13 +48,14 @@ int Span::shortestSpan(){
     if (_span.size() < 2){
         throw std::runtime_error("Impossible to calculate shortest span without at least 2 elements.");
     }
-
-    std::vector<unsigned int> tmp(_span);
+    // copy vector
+    std::vector<int> tmp(_span);
+    // sort it ascending
     std::sort(tmp.begin(), tmp.end());
+    // store the shortest distance
+    int shortest = *(tmp.begin() + 1) - *tmp.begin();
 
-    unsigned int shortest = *(tmp.begin() + 1) - *tmp.begin();
-
-    for(std::vector<unsigned int>::iterator current = tmp.begin() + 1;
+    for(std::vector<int>::iterator current = tmp.begin() + 1;
             current != tmp.end(); ++current){
         if (*current - *(current - 1) < shortest)
             shortest = *current - *(current - 1);

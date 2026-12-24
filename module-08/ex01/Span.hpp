@@ -6,7 +6,8 @@
 
 class Span {
     private:
-        std::vector<unsigned int> _span;
+        std::size_t maxSize;
+        std::vector<int> _span;
     public:
         Span();// default constructure
         Span(int n);// parametrized constructure
@@ -19,9 +20,6 @@ class Span {
         int longestSpan();
 
         class NoSpaceException : public std::exception {
-            const char* what() const throw();
-        };
-        class OnlyPositiveNumbersAllowed : public std::exception {
             const char* what() const throw();
         };
 };
