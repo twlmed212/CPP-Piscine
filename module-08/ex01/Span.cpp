@@ -56,11 +56,11 @@ int Span::shortestSpan(){
     std::sort(tmp.begin(), tmp.end());
 
     unsigned int shortest = *(tmp.begin() + 1) - *tmp.begin();
+
     for(std::vector<unsigned int>::iterator current = tmp.begin() + 1;
             current != tmp.end(); ++current){
-        if ((*(current + 1) - *(current)) < shortest){
-            shortest = (*(current + 1) - *(current));
-        }
+        if (*current - *(current - 1) < shortest)
+            shortest = *current - *(current - 1);
     }
     return shortest;
 }
