@@ -32,8 +32,6 @@ int main()
 			big.addRange(numbers.begin(), numbers.end());
 			std::cout << big.shortestSpan() << std::endl;
 			std::cout << big.longestSpan() << std::endl;
-			Span sp = Span(2);
-			
 		}catch (const std::exception& e){
 			std::cout << e.what() << std::endl;
 		}
