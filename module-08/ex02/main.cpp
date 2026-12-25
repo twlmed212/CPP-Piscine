@@ -1,8 +1,11 @@
 #include "MutantStack.hpp"
 #include <iostream>
+#include <list>
 
 int main()
 {
+    
+    std::cout << "=====  Test our mutant stack =====" << std::endl;
     MutantStack<int> mstack;
     mstack.push(5);
     mstack.push(17);
@@ -23,5 +26,29 @@ int main()
         ++it;
     }
     std::stack<int> s(mstack);
-    return (0);
+
+
+
+    std::cout << "=====  compare agains list =====" << std::endl;
+    std::list<int> lst;
+    lst.push_back(5);
+    lst.push_back(17);
+    std::cout << lst.back() << std::endl;
+    lst.pop_back();
+    std::cout << lst.size() << std::endl;
+    lst.push_back(3);
+    lst.push_back(5);
+    lst.push_back(737);
+    lst.push_back(0);
+    std::list<int>::iterator l_it = lst.begin();
+    std::list<int>::iterator l_ite = lst.end();
+    ++l_it;
+    --l_it;
+    while (l_it != l_ite)
+    {
+        std::cout << *l_it << std::endl;
+        ++l_it;
+    }
+    
+    return 0;
 }

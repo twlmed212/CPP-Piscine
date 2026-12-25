@@ -12,7 +12,7 @@ class Span {
         std::vector<int> _numbers;
     public:
         Span();// default constructure
-        Span(int n);// parametrized constructure
+        Span(unsigned int n);// parametrized constructure
         ~Span();// Destructure
         Span(const Span& other);// Copy Constructure
         Span& operator=(const Span& other);// assign operatior
@@ -22,7 +22,8 @@ class Span {
         unsigned int longestSpan() const;
 
         class NoSpaceException : public std::exception {
-            const char* what() const throw();
+            public:
+                const char* what() const throw();
         };
 
         template <typename It>

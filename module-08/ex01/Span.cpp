@@ -3,11 +3,12 @@
 #include <algorithm>
 #include <iterator>
 
-Span::Span(){
+Span::Span() : _max(2){
     // Default Constructor
+    _numbers.reserve(2);
 }
 
-Span::Span(int n) : _max(n){
+Span::Span(unsigned int n) : _max(n){
     _numbers.reserve(n);
 }
 
