@@ -6,22 +6,37 @@
 template <typename T>
 class MutantStack : public std::stack<T> {
     public:
-        MutantStack();//default constracture
-        ~MutantStack();// Destrcture
-        MutantStack(const MutantStack& other);// copy constructure
-        MutantStack& operator=(const MutantStack& other);// assign operator
+        MutantStack() : std::stack<T>() {}
+        ~MutantStack(){}
+        MutantStack(const MutantStack& other) : std::stack<T>(other) {}
+        MutantStack& operator=(const MutantStack& other){
+            std::stack<T>::operator=(other);
+            return *this;
+        }
 
         typedef typename std::stack<T>::container_type::iterator iterator;
         typedef typename std::stack<T>::container_type::const_iterator const_iterator;
         typedef typename std::stack<T>::container_type::reverse_iterator reverse_iterator;
 
-        iterator begin();
-        iterator end();
+        iterator begin(){
+            return (this->c.begin());
+        }
+        iterator end(){
+            return this->c.end();
+        }
 
-        const_iterator begin() const ;
-        const_iterator end() const ;
+        const_iterator begin() const {
+            return (this->c.begin());
+        }
+        const_iterator end() const {
+            return this->c.end();
+        }
 
-        reverse_iterator rbegin();
-        reverse_iterator rend();
+        reverse_iterator rbegin(){
+            return this->c.rbegin();
+        }
+        reverse_iterator rend(){
+            return this->c.rend();
+        }
 };
 #endif

@@ -3,7 +3,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 NAME = MutantStack
 
-SRC = main.cpp MutantStack.cpp
+SRC = main.cpp
 HEADERS = MutantStack.hpp
 OBJ = $(SRC:.cpp=.o)
 
