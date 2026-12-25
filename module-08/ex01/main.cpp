@@ -6,6 +6,8 @@
 
 int main()
 {
+	std::cout << "==== Testing normal numbers === " << std::endl;
+
 	Span sp = Span(5);
 	sp.addNumber(6);
 	sp.addNumber(3);
@@ -24,6 +26,21 @@ int main()
 			numbers.push_back(rand());
 		}
 
+		Span big = Span(10000);
+		
+		try {
+			big.addRange(numbers.begin(), numbers.end());
+			std::cout << big.shortestSpan() << std::endl;
+			std::cout << big.longestSpan() << std::endl;
+			Span sp = Span(2);
+			
+		}catch (const std::exception& e){
+			std::cout << e.what() << std::endl;
+		}
+	}
+
+	{
+		std::cout << "==== Testing full span  === " << std::endl;
 		Span sp = Span(2);
 		try {
 			sp.addNumber(2);
@@ -35,6 +52,5 @@ int main()
 			std::cout << e.what() << std::endl;
 		}
 	}
-
 	return 0;
 }
