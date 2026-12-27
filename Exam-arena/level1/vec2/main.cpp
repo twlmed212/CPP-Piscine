@@ -40,7 +40,6 @@ int main()
     v1 *= 42; // -84, -168
     std::cout << "v1: " << v1 << std::endl;
 
-    int x  = 0;
     v1 = v1 - v1 + v1;
     std::cout << "v1: " << v1 << std::endl;
     std::cout << "v2: " << v2 << std::endl;

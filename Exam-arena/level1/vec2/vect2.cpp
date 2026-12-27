@@ -116,10 +116,8 @@ vect2& vect2::operator*=(int n) {
 }
 
 
-vect2& vect2::operator-(){
-    this->x = -this->x;
-    this->y = -this->y;
-    return *this;
+vect2 vect2::operator-() const {
+    return vect2(-x, -y);
 }
 
 bool vect2::operator==(const vect2& other){
@@ -127,5 +125,5 @@ bool vect2::operator==(const vect2& other){
 }
 
 bool vect2::operator!=(const vect2& other){
-    return (x != other.x && y != other.y);
+    return !(*this == other);
 }

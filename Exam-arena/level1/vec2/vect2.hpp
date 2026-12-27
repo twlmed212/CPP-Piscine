@@ -38,14 +38,13 @@ class vect2 {
         vect2 operator-(const vect2& other) const;
 
         vect2 &operator*=(int n);
-        vect2 &operator-();
+        vect2 operator-() const;
 
-        bool operator==(const vect2& other);
-        bool operator!=(const vect2& other);
+        bool operator==(const vect2& other) const;
+        bool operator!=(const vect2& other) const;
 };  
     
 vect2 operator*(int scalar, const vect2& vector);
-std::ostream& operator<<(std::ostream& out, vect2& other);
 std::ostream& operator<<(std::ostream& out, const vect2& other);
 
 
