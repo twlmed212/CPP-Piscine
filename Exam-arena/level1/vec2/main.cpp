@@ -8,7 +8,7 @@ int main()
     vect2 v1(1, 2); // 0, 0
     vect2 v2(1, 4); // 0, 0
     std::cout << -v2 << std::endl;
-    // std::cout << "v1: " << v1 << std::endl;
+    std::cout << "v1: " << v1 << std::endl;
     // std::cout << "v1: " << "{" << v1[0] << ", " << v1[1] << "}" << std::endl;
     
     // vect2 v2(1, 2); // 1, 2

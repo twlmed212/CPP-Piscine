@@ -45,7 +45,6 @@ class vect2 {
 };  
     
 vect2 operator*(int scalar, const vect2& vector);
-std::ostream& operator<<(std::ostream& out, vect2& other);
 std::ostream& operator<<(std::ostream& out, const vect2& other);
 
 
