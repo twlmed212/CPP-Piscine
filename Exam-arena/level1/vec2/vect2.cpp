@@ -29,12 +29,6 @@ int vect2::getY() const {
     return y;
 }
 
-std::ostream& operator<<(std::ostream& out, vect2& other){
-    out << "{" << other.getX() << ", " << other.getY() << "}";
-    return out;
-}
-
-
 
 std::ostream& operator<<(std::ostream& out,const vect2& other){
     out << "{" << other.getX() << ", " << other.getY() << "}";
@@ -116,16 +110,14 @@ vect2& vect2::operator*=(int n) {
 }
 
 
-vect2& vect2::operator-(){
-    this->x = -this->x;
-    this->y = -this->y;
-    return *this;
+vect2 vect2::operator-() const{
+    return vect2(-x, -y);
 }
 
-bool vect2::operator==(const vect2& other){
+bool vect2::operator==(const vect2& other) const{
     return (x == other.x && y == other.y);
 }
 
-bool vect2::operator!=(const vect2& other){
-    return (x != other.x && y != other.y);
+bool vect2::operator!=(const vect2& other) const{
+	return(!(other == *this));
 }
