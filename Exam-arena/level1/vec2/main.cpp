@@ -5,7 +5,7 @@
 int main()
 {
 
-    // vect2 v1(1, 2); // 0, 0
+    vect2 v1(1, 2); // 0, 0
     vect2 v2(1, 4); // 0, 0
     std::cout << -v2 << std::endl;
     // std::cout << "v1: " << v1 << std::endl;
@@ -41,7 +41,7 @@ int main()
     // v2 = 3 * v2; // 9, 18
     // v2 += v2 += v3; // 20, 40
     // v1 *= 42; // -84, -168
-    // std::cout << "v1: " << v1 << std::endl;
+    // // std::cout << "v1: " << v1 << std::endl;
 
     // v1 = v1 - v1 + v1;
     // std::cout << "v1: " << v1 << std::endl;

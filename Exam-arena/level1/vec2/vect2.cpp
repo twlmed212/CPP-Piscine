@@ -119,5 +119,5 @@ bool vect2::operator==(const vect2& other) const{
 }
 
 bool vect2::operator!=(const vect2& other) const{
-	return(!(other == *this));
+    return (x != other.x && y != other.y);
 }
