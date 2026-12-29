@@ -70,14 +70,14 @@ vect2& vect2::operator*=(int n){
     this->b *= n;
     return *this;
 }
-vect2 vect2::operator*(unsigned int n)  const{
+vect2 vect2::operator*(int n)  const{
     return vect2(a * n, b * n);
 }
 
 vect2 vect2::operator+(const vect2& other)  const{
     return vect2(a + other.a, b + other.b);
 }
-vect2 operator*(unsigned int n, const vect2& other){
+vect2 operator*( int n, const vect2& other){
     return vect2(other.getA() * n, other.getB() * n);
 }
 vect2 vect2::operator-(const vect2& other)  const{
