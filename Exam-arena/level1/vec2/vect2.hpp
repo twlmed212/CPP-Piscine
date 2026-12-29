@@ -31,7 +31,7 @@ class vect2 {
         vect2& operator-=(const vect2& other);
         vect2& operator*=(int n);
 
-        vect2 operator*(unsigned int n) const;
+        vect2 operator*(int n) const;
         vect2 operator+(const vect2& other) const;
         vect2 operator-(const vect2& other) const;
         vect2 operator-() const;
@@ -39,7 +39,7 @@ class vect2 {
         bool operator==(const vect2& other) const;
         bool operator!=(const vect2& other) const;
 }; 
-vect2 operator*(unsigned int n,const vect2& other);
+vect2 operator*( int n,const vect2& other);
 std::ostream& operator<<(std::ostream& out, const vect2& other);
 
 #endif

@@ -95,8 +95,6 @@ bool vect2::operator==(const vect2& other) const {
 }
 
 bool vect2::operator!=(const vect2& other) const {
-    if (this != &other)
-        return true;
     return !(*this == other);
 }
 // Your function must be printable with the << operator such as:
@@ -110,6 +108,6 @@ int vect2::getB() const{
     return b;
 }
 std::ostream& operator<<(std::ostream& out, const vect2& other){
-    out << "{" << other.getA() <<", " << other.getB() << "}" << std::endl;
+    out << "{" << other.getA() <<", " << other.getB() << "}";
     return out;
 }
