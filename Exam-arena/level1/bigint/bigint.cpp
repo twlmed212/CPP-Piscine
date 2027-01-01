@@ -140,7 +140,9 @@ bigint bigint::operator<<(unsigned int n) const{
 
 bigint bigint::operator>>(unsigned int n) const{
     bigint tmp(*this);
-    if (tmp._number != "0" && n <= tmp._number.size()){
+    if (n >= tmp._number.size())
+        return bigint(0);
+    if (tmp._number != "0"){
         tmp._number.erase(tmp._number.size() - n);
     }
     return tmp;
@@ -152,7 +154,11 @@ bigint& bigint::operator<<=(unsigned int n){
     return *this;
 }
 bigint& bigint::operator>>=(unsigned int n){
-    if (this->_number != "0" && this->_number.size() <= n){
+    if (n >= this->_number.size()){
+        this->_number = "0";
+        return *this;
+    }
+    if (this->_number != "0"){
         this->_number.erase(this->_number.size() - n);
     }
     return *this;
@@ -175,9 +181,13 @@ bigint bigint::operator<<(const bigint& other) const{
 }
 
 bigint bigint::operator>>(const bigint& other) const{
+    unsigned int other_size = to_int(other);
     bigint tmp(*this);
-    if (tmp._number != "0" && to_int(other)  <= tmp._number.size() ){
-        tmp._number.erase(tmp._number.size() - to_int(other));
+    if (other_size >= this->_number.size()){
+        return bigint(0);
+    }
+    if (tmp._number != "0"){
+        tmp._number.erase(tmp._number.size() - other_size);
     }
     return tmp;
 }
@@ -188,22 +198,27 @@ bigint& bigint::operator<<=(const bigint& other){
     return *this;
 }
 bigint& bigint::operator>>=(const bigint& other){
-    if (this->_number != "0" && to_int(other) <= this->_number.size() ){
-        this->_number.erase(this->_number.size() - to_int(other));
+    unsigned int other_size =  to_int(other);
+    if (other_size >= other._number.size()){
+        this->_number = "0";
+        return *this;
+    }
+    if (this->_number != "0"){
+        this->_number.erase(this->_number.size() - other_size);
     }
     return *this;
 }
 
 
 bool bigint::operator<(const bigint& other){
-    if (this->_number.size() > other._number.size()){
-        return false;
+    if (this->_number.size() != other._number.size()){
+        return this->_number.size() < other._number.size();
     }
     return (this->_number < other._number);
 }
 bool bigint::operator>(const bigint& other){
-    if (this->_number.size() > other._number.size()){
-        return true;
+    if (this->_number.size() != other._number.size()){
+        return this->_number.size() > other._number.size();
     }
     return (this->_number > other._number);
 }
@@ -217,10 +232,13 @@ bool bigint::operator!=(const bigint& other){
     return !(*this == other);
 }
 bool bigint::operator>=(const bigint& other){
-    return !(this->_number > other._number);
+    if (this->_number.size() != other._number.size()){
+        return this->_number.size() >= other._number.size();
+    }
+    return (this->_number >= other._number);
 }
 bool bigint::operator<=(const bigint& other){
-    return !(this->_number < other._number);
+    return !(this->_number >= other._number);
 }
 
 std::ostream& operator<<(std::ostream& out, const bigint& other){
