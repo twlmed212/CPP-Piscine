@@ -199,7 +199,7 @@ bigint& bigint::operator<<=(const bigint& other){
 }
 bigint& bigint::operator>>=(const bigint& other){
     unsigned int other_size =  to_int(other);
-    if (other_size >= other._number.size()){
+    if (other_size >= this->_number.size()){
         this->_number = "0";
         return *this;
     }
@@ -238,7 +238,7 @@ bool bigint::operator>=(const bigint& other){
     return (this->_number >= other._number);
 }
 bool bigint::operator<=(const bigint& other){
-    return !(this->_number >= other._number);
+    return !(*this > other);
 }
 
 std::ostream& operator<<(std::ostream& out, const bigint& other){
