@@ -1,113 +1,146 @@
 #include "vect2.hpp"
 
-vect2::vect2() : a(0), b(0){
+vect2::vect2() : x(0), y(0){
 
 }
-vect2::vect2(int i, int j) : a(i), b(j){
+
+vect2::vect2(int a, int b) : x(a), y(b){
 
 }
-vect2::vect2(const vect2& other) : a(other.a), b(other.b){
-
-}
-vect2::~vect2(){
-
+vect2::vect2(const vect2& other) {
+    *this = other;
 }
 vect2& vect2::operator=(const vect2& other){
     if (this != &other){
-        a = other.a;
-        b = other.b;
+        x  = other.x;
+        y = other.y;
     }
     return *this;
 }
-
-int vect2::operator[](unsigned int i) const {
-    if (i  != 0)
-        return b;
-    return a;
+vect2::~vect2(){}
+int vect2::getX() const {
+    return x;
 }
 
-int& vect2::operator[](unsigned int i)  {
-    if (i  != 0)
-        return b;
-    return a;
+int vect2::getY() const {
+    return y;
 }
-vect2 vect2::operator++(int) {
+
+int vect2::operator[](int n) const {
+    if (n == 0)
+        return x;
+    return y;
+}
+
+int& vect2::operator[](int n) {
+    if (n == 0)
+        return x;
+    return y;
+}
+vect2 vect2::operator++(int){
     vect2 tmp(*this);
-    this->a += 1;
-    this->b += 1;
+    this->x += 1;
+    this->y += 1;
     return tmp;
 }
-vect2& vect2::operator++() {
-    this->a += 1;
-    this->b += 1;
-    return *this;
+vect2& vect2::operator++(){
+    this->x += 1;
+    this->y += 1;
+    return (*this);
 }
 
-vect2 vect2::operator--(int) {
+vect2 vect2::operator--(int){
     vect2 tmp(*this);
-    this->a -= 1;
-    this->b -= 1;
+    this->x -= 1;
+    this->y -= 1;
     return tmp;
 }
-vect2& vect2::operator--() {
-    this->a -= 1;
-    this->b -= 1;
+vect2& vect2::operator--(){
+    this->x -= 1;
+    this->y -= 1;
+    return (*this);
+}
+
+vect2& vect2::operator+=(const vect2& other) {
+    this->x += other.x;
+    this->y += other.y;
     return *this;
 }
-vect2& vect2::operator+=(const vect2& other){
-    this->a += other.a;
-    this->b += other.b;
+vect2& vect2::operator-=(const vect2& other) {
+    this->x -= other.x;
+    this->y -= other.y;
     return *this;
 }
-vect2& vect2::operator-=(const vect2& other){
-    this->a -= other.a;
-    this->b -= other.b;
+vect2& vect2::operator*=(const vect2& other) {
+    this->x *= other.x;
+    this->y *= other.y;
     return *this;
 }
 
-vect2& vect2::operator*=(int n){
-    this->a *= n;
-    this->b *= n;
+
+vect2& vect2::operator+=(int n) {
+    this->x += n;
+    this->y += n;
     return *this;
 }
-vect2 vect2::operator*(int n)  const{
-    return vect2(a * n, b * n);
+vect2& vect2::operator-=(int n) {
+    this->x -= n;
+    this->y -= n;
+    return *this;
+}
+vect2& vect2::operator*=(int n) {
+    this->x *= n;
+    this->y *= n;
+    return *this;
 }
 
-vect2 vect2::operator+(const vect2& other)  const{
-    return vect2(a + other.a, b + other.b);
+vect2 vect2::operator*(int n) const {
+    return (vect2(this->x * n, this->y * n));
 }
-vect2 operator*( int n, const vect2& other){
-    return vect2(other.getA() * n, other.getB() * n);
+vect2 vect2::operator+(int n) const {
+    return (vect2(this->x + n, this->y + n));
 }
-vect2 vect2::operator-(const vect2& other)  const{
-    return vect2(a - other.a, b - other.b);
+vect2 vect2::operator-(int n) const {
+    return (vect2(this->x - n, this->y - n));
 }
 
-vect2 vect2::operator-()  const{
-    return vect2(-a, -b);
+vect2 vect2::operator+(const vect2& other) const {
+    return vect2(this->x + other.x, this->y + other.y);
 }
+vect2 vect2::operator-(const vect2& other) const {
+    return vect2(this->x - other.x, this->y - other.y);
+}
+vect2 vect2::operator*(const vect2& other) const {
+    return vect2(this->x * other.x, this->y * other.y);
+}
+
+vect2 vect2::operator-() {
+    return vect2(-this->x, -this->y);
+}
+
+vect2 operator*(int n, const vect2& other){
+    return vect2(other.getX() * n, other.getY() * n);
+}
+vect2 operator+(int n, const vect2& other){
+    return vect2(other.getX() + n, other.getY() + n);
+}
+vect2 operator-(int n, const vect2& other){
+    return vect2(other.getX() - n, other.getY() - n);
+}
+
 
 bool vect2::operator==(const vect2& other) const {
     if (this == &other)
         return true;
-    return (a == other.a && b == other.b);
-}
-
+    return (this->x == other.x && this->y == other.y);
+};
 bool vect2::operator!=(const vect2& other) const {
-    return !(*this == other);
-}
-// Your function must be printable with the << operator such as:
-//         std::cout << v << std::endl;
-// produce the same output as:
-//         std::cout << "{" << v[0] << ", " << v[1] << "}" << std::endl;
-int vect2::getA() const{
-    return a;
-}
-int vect2::getB() const{
-    return b;
-}
+    if (this == &other)
+        return false;
+    return (this->x != other.x || this->y != other.y);
+};
+
 std::ostream& operator<<(std::ostream& out, const vect2& other){
-    out << "{" << other.getA() <<", " << other.getB() << "}";
+    out << "{" << other.getX() << ", " << other.getY() << "}";
     return out;
 }
