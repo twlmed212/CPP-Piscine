@@ -210,35 +210,26 @@ bigint& bigint::operator>>=(const bigint& other){
 }
 
 
-bool bigint::operator<(const bigint& other){
+bool bigint::operator==(const bigint& other) const{
+    return other._number == this->_number;
+}
+bool bigint::operator<(const bigint& other) const{
     if (this->_number.size() != other._number.size()){
         return this->_number.size() < other._number.size();
     }
     return (this->_number < other._number);
 }
-bool bigint::operator>(const bigint& other){
-    if (this->_number.size() != other._number.size()){
-        return this->_number.size() > other._number.size();
-    }
-    return (this->_number > other._number);
+bool bigint::operator>(const bigint& other) const{
+    return (other < *this);
 }
-bool bigint::operator==(const bigint& other){
-    if (this != &other){
-        return other._number == this->_number;
-    }
-    return true;
-}
-bool bigint::operator!=(const bigint& other){
+bool bigint::operator!=(const bigint& other) const{
     return !(*this == other);
 }
-bool bigint::operator>=(const bigint& other){
-    if (this->_number.size() != other._number.size()){
-        return this->_number.size() >= other._number.size();
-    }
-    return (this->_number >= other._number);
+bool bigint::operator>=(const bigint& other) const {
+    return (*this > other || *this == other);
 }
-bool bigint::operator<=(const bigint& other){
-    return !(*this > other);
+bool bigint::operator<=(const bigint& other) const{
+    return (*this < other || *this == other);
 }
 
 std::ostream& operator<<(std::ostream& out, const bigint& other){
